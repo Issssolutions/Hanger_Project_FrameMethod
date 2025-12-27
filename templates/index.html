@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hanger Detection Control</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f6f8;   /* ← LIGHT GREY */
+    color: #fff;
+}
+
+        .card {
+            width: 380px;
+            padding: 35px;
+            border-radius: 18px;
+            background: rgba(0, 0, 0, 0.75); 
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            text-align: center;
+        }
+
+        input::placeholder {
+            color: #777;
+        }
+
+        .btn {
+            width: 48%;
+            padding: 12px;
+            margin: 10px 1%;
+            font-size: 16px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: bold;
+        }
+
+        .start {
+            background: linear-gradient(135deg, #00c853, #64dd17);
+            color: #000;
+        }
+
+        .stop {
+            background: linear-gradient(135deg, #ff5252, #ff1744);
+            color: #fff;
+        }
+
+        .submit {
+            width: 100%;
+            background: linear-gradient(135deg, #2979ff, #00b0ff);
+            color: #fff;
+            margin-top: 15px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+        }
+
+        #status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🧥 Hanger Detection</h2>
+
+    <input type="number" id="startValue" placeholder="Enter START Number">
+
+    <div>
+        <button class="btn start" onclick="start()">▶ Start</button>
+        <button class="btn stop" onclick="stop()">⏹ Stop</button>
+    </div>
+
+    <input type="number" id="endValue" placeholder="Enter END Number">
+
+    <button class="btn submit" onclick="submitEnd()"> Submit End</button>
+
+    <div id="status">Status: Idle</div>
+
+    <div class="footer">Factory Monitoring System</div>
+</div>
+
+<script>
+function start() {
+    const startVal = document.getElementById("startValue").value;
+
+    fetch("/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ start_value: startVal })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("status").innerText =
+            "Status: " + data.status;
+    });
+}
+
+function stop() {
+    fetch("/stop", { method: "POST" })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("status").innerText =
+                "Status: " + data.status;
+        });
+}
+
+function submitEnd() {
+    const endVal = document.getElementById("endValue").value;
+
+    fetch("/end", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ end_value: endVal })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+    });
+}
+
+setInterval(() => {
+    fetch("/status")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("status").innerText =
+                data.running ? "Status: Running" : "Status: Stopped";
+        });
+}, 2000);
+</script>
+
+</body>
+</html>
