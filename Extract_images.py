@@ -44,8 +44,7 @@ def extract_frames(video_path, save_folder):
         frame_number += 1
 
     video.release()
-    return True
-
+    return count   
 
 def start_extractor():
     print("🔄 Auto video processor started... Checking folder every 5 minutes.\n")
@@ -59,6 +58,12 @@ def start_extractor():
 
                 # Folder structure: processed / video_name
                 video_folder = os.path.join(OUTPUT_ROOT, video_name)
+
+                # ❌ ZERO-BYTE VIDEO CHECK (ADD HERE)
+                if os.path.getsize(video_path) == 0:
+                    print(f"❌ Zero-byte video detected: {file_name}")
+                    os.remove(video_path)
+                    continue
 
                 # Skip if already processed
                 done_flag_path = os.path.join(video_folder, "_DONE.flag")
@@ -74,28 +79,49 @@ def start_extractor():
 
                 try:
                     # extract_frames(video_path, video_folder)
-                    success = extract_frames(video_path, video_folder)
+                    # success = extract_frames(video_path, video_folder)
+                    frame_count = extract_frames(video_path, video_folder)
 
                     print(f"✅ 1 FPS frames extracted for: {file_name}")
 
+                     # ❌ No frames → clean everything
+                    if frame_count == 0:
+                        print(f"❌ No frames extracted from {file_name}")
+
+                        try:
+                            os.rmdir(video_folder)
+                        except:
+                            pass
+
+                        os.remove(video_path)
+                        print(f"🗑 Deleted empty video: {file_name}")
+                        continue
+
+                    # ✅ Frames exist
+                    with open(done_flag_path, "w") as f:
+                        f.write("completed")
+
+                    os.remove(video_path)
+                    print(f"✅ Extracted {frame_count} frames | 🗑 Deleted: {file_name}")
+
                     # Create done flag inside the processed folder
-                    done_flag_path = os.path.join(video_folder, "_DONE.flag")
+                    # done_flag_path = os.path.join(video_folder, "_DONE.flag")
                     # with open(done_flag_path, "w") as f:
                     #     f.write("completed")
 
-                    images = [
-                            f for f in os.listdir(video_folder)
-                            if f.lower().endswith((".jpg", ".png"))
-                        ]
+                    # images = [
+                    #         f for f in os.listdir(video_folder)
+                    #         if f.lower().endswith((".jpg", ".png"))
+                    #     ]
                     
-                    if success and len(images) > 0:
-                        with open(done_flag_path, "w") as f:
-                            f.write("completed")
-                        os.remove(video_path)
-                        print(f"🗑 Deleted: {file_name}")
-                    else:
-                        print("❌ Extraction failed, DONE flag NOT created")
-                        continue
+                    # if success and len(images) > 0:
+                    #     with open(done_flag_path, "w") as f:
+                    #         f.write("completed")
+                    #     os.remove(video_path)
+                    #     print(f"🗑 Deleted: {file_name}")
+                    # else:
+                    #     print("❌ Extraction failed, DONE flag NOT created")
+                    #     continue
 
                     # Delete original video
                     # os.remove(video_path)
@@ -108,4 +134,5 @@ def start_extractor():
         time.sleep(CHECK_INTERVAL)
 
 # process_videos()
+# start_extractor()
 # ------------------------------------------------------------------------------

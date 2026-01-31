@@ -4,33 +4,34 @@
     <meta charset="UTF-8">
     <title>Hanger Detection Control</title>
 
-    <style>
+    <!-- <style>
         * {
             box-sizing: border-box;
             font-family: "Segoe UI", sans-serif;
         }
 
         body {
-    height: 100vh;
-    margin: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f4f6f8;   /* ← LIGHT GREY */
-    color: #fff;
-}
-
-        .card {
-            width: 380px;
-            padding: 35px;
-            border-radius: 18px;
-            background: rgba(0, 0, 0, 0.75); 
-            backdrop-filter: blur(12px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            text-align: center;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f6f8;
         }
 
+        .card {
+        width: 440px;
+        height: 600px;
+        padding: 15px;
+        border-radius: 18px;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        color: #fff;
+      }
+
         h2 {
+            text-align: center;
             margin-bottom: 25px;
             letter-spacing: 1px;
         }
@@ -39,7 +40,7 @@
             width: 100%;
             padding: 12px;
             margin: 10px 0;
-            font-size: 16px;
+            font-size: 15px;
             border-radius: 10px;
             border: none;
             outline: none;
@@ -54,7 +55,7 @@
             width: 48%;
             padding: 12px;
             margin: 10px 1%;
-            font-size: 16px;
+            font-size: 15px;
             border-radius: 12px;
             border: none;
             cursor: pointer;
@@ -76,7 +77,7 @@
             width: 100%;
             background: linear-gradient(135deg, #2979ff, #00b0ff);
             color: #fff;
-            margin-top: 15px;
+            margin-top: 10px;
         }
 
         .btn:hover {
@@ -84,19 +85,336 @@
             box-shadow: 0 8px 15px rgba(0,0,0,0.3);
         }
 
-        #status {
-            margin-top: 20px;
-            padding: 10px;
-            border-radius: 10px;
-            background: rgba(0, 0, 0, 0.3);
+        /* ===== LAYOUT ===== */
+
+        .layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .left-panel {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-box {
+            padding: 18px;
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.35);
             font-size: 18px;
             font-weight: bold;
+            text-align: center;
+        }
+
+        .controls {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .end-box {
+            margin-top: 15px;
         }
 
         .footer {
-            margin-top: 15px;
+            margin-top: 20px;
+            text-align: center;
             font-size: 12px;
             opacity: 0.6;
+        }
+    </style> -->
+  <!-- <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f4f6f8;
+      }
+
+      .card {
+        width: 550px;
+        height: 600px;
+        padding: 15px;
+        border-radius: 18px;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        color: #fff;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        font-size: 17px;
+        letter-spacing: 1px;
+      }
+
+      input {
+        width: 100%;
+        padding: 7px;
+        margin: 8px 0;
+        font-size: 12px;
+        border-radius: 7px;
+        border: none;
+        outline: none;
+        text-align: center;
+      }
+
+      input::placeholder {
+        color: #777;
+      }
+
+      .btn {
+        width: 48%;
+        padding: 7px;
+        margin: 7px 1%;
+        font-size: 12px;
+        border-radius: 7px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s ease;
+        font-weight: bold;
+      }
+
+      .start {
+        background: linear-gradient(135deg, #00c853, #64dd17);
+        color: #000;
+      }
+
+      .stop {
+        background: linear-gradient(135deg, #ff5252, #ff1744);
+        color: #fff;
+      }
+
+      .submit {
+        width: 100%;
+        background: linear-gradient(135deg, #2979ff, #00b0ff);
+        color: #fff;
+        margin-top: 5px;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      /* ===== LAYOUT ===== */
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .left-panel {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .right-panel {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .status-box {
+        padding: 8px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.35);
+        font-size: 12px;
+        font-weight: bold;
+        text-align: center;
+      }
+
+      .controls {
+        top: 10;
+        right: 0;
+        bottom: 0;
+        left: 284;
+        /* margin: 13px 0; */
+        text-align: center;
+        position: absolute;
+      }
+
+      .end-box {
+        margin-top: 10px;
+      }
+
+      .footer {
+        margin-top: 13px;
+        text-align: center;
+        font-size: 12px;
+        opacity: 0.6;
+      }
+
+      /* for errors style */
+      /* label {
+            font-size: 12px;
+            margin-top: 6px;
+            display: block;
+            color: #ccc;
+            } */
+
+            /* Elements Styling */
+        label {
+            font-size: 11px;
+            margin-top: 5px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+
+            select, input {
+            width: 100%;
+            padding: 7px;
+            margin-top: 3px;
+            border-radius: 7px;
+            border: none;
+            text-align: center;
+            }
+
+            .error {
+            color: #ff6b6b;
+            font-size: 10px;
+            height: 12px;
+            display: block;
+            }
+
+    </style> -->
+
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f4f6f8;
+        }
+
+        .card {
+            width: 550px; /* Slightly widened to fit side-by-side layout better */
+            height: auto;
+            padding: 20px;
+            border-radius: 18px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            color: #fff;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        /* Layout Grid */
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            gap: 20px;
+        }
+
+        .left-panel, .right-panel {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Elements Styling */
+        label {
+            font-size: 11px;
+            margin-top: 5px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 2px;
+            border-radius: 6px;
+            border: none;
+            font-size: 13px;
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-size: 10px;
+            height: 12px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* Status Boxes */
+        .status-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .status-box {
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Buttons */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 10px;
+            font-size: 13px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .start { background: linear-gradient(135deg, #00c853, #64dd17); color: #000; width: 48%; }
+        .stop { background: linear-gradient(135deg, #ff5252, #ff1744); color: #fff; width: 48%; }
+        .submit { background: linear-gradient(135deg, #2979ff, #00b0ff); color: #fff; width: 100%; margin-top: 8px; }
+
+        .btn:hover:not(:disabled) { transform: translateY(-2px); opacity: 0.9; }
+
+        .end-box {
+            margin-top: auto; /* Pushes end box to the bottom of the right panel */
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 11px;
+            opacity: 0.5;
         }
     </style>
 </head>
@@ -106,36 +424,148 @@
 <div class="card">
     <h2>🧥 Hanger Detection</h2>
 
-    <input type="number" id="startValue" placeholder="Enter START Number">
+    <!-- TOP SECTION -->
+    <div class="layout">
 
-    <div>
-        <button class="btn start" onclick="start()">▶ Start</button>
-        <button class="btn stop" onclick="stop()">⏹ Stop</button>
+        <!-- LEFT INPUTS
+        <div class="left-panel">
+            <input type="text" id="factory" placeholder="Factory Name">
+            <input type="text" id="line" placeholder="Line Name">
+            <input type="text" id="style" placeholder="Style Name">
+            <input type="number" id="target" placeholder="Target">
+            <input type="text" id="order" placeholder="Order No">
+            <input type="number" id="startValue" placeholder="Enter START Number">
+            <input type="text" id="cameraIp" placeholder="RTSP Camera URL">
+        </div> -->
+
+        <div class="left-panel">
+
+            <label>Factory Name</label>
+            <select id="factory"></select>
+            <small class="error" id="err-factory"></small>
+
+            <label>Line Name</label>
+            <select id="line"></select>
+            <small class="error" id="err-line"></small>
+
+            <label>Style Name</label>
+            <select id="style"></select>
+            <small class="error" id="err-style"></small>
+
+            <label>Target</label>
+            <input type="number" id="target">
+            <small class="error" id="err-target"></small>
+
+            <label>Order No</label>
+            <select id="order"></select>
+            <small class="error" id="err-order"></small>
+
+            <label>Start Number</label>
+            <input type="number" id="startValue">
+            <small class="error" id="err-start"></small>
+
+            <label>Camera RTSP URL</label>
+            <input type="text" id="cameraIp">
+            <small class="error" id="err-camera"></small>
+
+        </div>
+
+
+        <!-- RIGHT STATUS -->
+        <div class="right-panel">
+            <!-- <div id="status" class="status-box">
+                Status: Idle
+            </div> -->
+            <div id="status" class="status-box">
+                Status: Idle
+            </div>
+
+            <div class="status-box" style="margin-top:15px;">
+                Last Finalized: <span id="lastFinal">-</span>
+            </div>
+
+            <div class="status-box" style="margin-top:15px;">
+                Total Count: <span id="totalCount">0</span>
+            </div>
+
+        </div>
     </div>
 
-    <input type="number" id="endValue" placeholder="Enter END Number">
+    <!-- START / STOP -->
+    <div class="controls">
+        <button id="startBtn" class="btn start" onclick="start()">▶ Start</button>
+        <button id="stopBtn" class="btn stop" onclick="stop()">⏹ Stop</button>
+    </div>
 
-    <button class="btn submit" onclick="submitEnd()"> Submit End</button>
-
-    <div id="status">Status: Idle</div>
+    <!-- END SECTION (RIGHT BOTTOM) -->
+    <div class="layout">
+        <div></div>
+        <div class="end-box">
+            <input type="number" id="endValue" placeholder="Enter END Number">
+            <button class="btn submit" onclick="submitEnd()">Submit End</button>
+        </div>
+    </div>
 
     <div class="footer">Factory Monitoring System</div>
 </div>
 
 <script>
-function start() {
-    const startVal = document.getElementById("startValue").value;
+setInterval(() => {
+    fetch("/stats")
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("status").innerText =
+                data.running ? "Status: Running" : "Status: Stopped";
 
-    fetch("/start", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ start_value: startVal })
-    })
-    .then(res => res.json())
-    .then(data => {
-        document.getElementById("status").innerText =
-            "Status: " + data.status;
-    });
+            document.getElementById("lastFinal").innerText =
+                data.last_finalized ?? "-";
+
+            document.getElementById("totalCount").innerText =
+                data.total ?? 0;
+
+             // 🔥 CONTROL BUTTONS HERE
+            updateButtons(data.running);
+
+        });
+}, 3000);   // every 1 second
+</script>
+
+<script>
+
+    function start() {
+  clearErrors();
+  let valid = true;
+
+  const data = {
+    factory_name: factory.value,
+    line_name: line.value,
+    style_name: style.value,
+    target: target.value,
+    order_no: order.value,
+    start_value: startValue.value,
+    camera_ip: cameraIp.value
+  };
+
+  if (!data.factory_name) { showError("err-factory", "Required"); valid=false; }
+  if (!data.line_name)    { showError("err-line", "Required"); valid=false; }
+  if (!data.style_name)   { showError("err-style", "Required"); valid=false; }
+  if (!data.target)       { showError("err-target", "Required"); valid=false; }
+  if (!data.order_no)     { showError("err-order", "Required"); valid=false; }
+  if (!data.start_value)  { showError("err-start", "Required"); valid=false; }
+  if (!data.camera_ip)    { showError("err-camera", "Required"); valid=false; }
+
+  if (!valid) return;
+
+  fetch("/start", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(resp => {
+    document.getElementById("status").innerText =
+      "Status: " + (resp.status || resp.error);
+  });
 }
 
 function stop() {
@@ -148,12 +578,12 @@ function stop() {
 }
 
 function submitEnd() {
-    const endVal = document.getElementById("endValue").value;
-
     fetch("/end", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ end_value: endVal })
+        body: JSON.stringify({
+            end_value: document.getElementById("endValue").value
+        })
     })
     .then(res => res.json())
     .then(data => {
@@ -161,14 +591,125 @@ function submitEnd() {
     });
 }
 
-setInterval(() => {
-    fetch("/status")
-        .then(res => res.json())
-        .then(data => {
-            document.getElementById("status").innerText =
-                data.running ? "Status: Running" : "Status: Stopped";
-        });
-}, 2000);
+// setInterval(() => {
+//     fetch("/status")
+//         .then(res => res.json())
+//         .then(data => {
+//             document.getElementById("status").innerText =
+//                 data.running ? "Status: Running" : "Status: Stopped";
+//         });
+// }, 2000);
+</script>
+
+<script>
+function updateButtons(running) {
+    const startBtn = document.getElementById("startBtn");
+    const stopBtn = document.getElementById("stopBtn");
+
+    if (running) {
+        startBtn.disabled = true;
+        startBtn.style.opacity = "0.5";
+        startBtn.style.cursor = "not-allowed";
+
+        stopBtn.disabled = false;
+        stopBtn.style.opacity = "1";
+        stopBtn.style.cursor = "pointer";
+    } else {
+        startBtn.disabled = false;
+        startBtn.style.opacity = "1";
+        startBtn.style.cursor = "pointer";
+
+        stopBtn.disabled = true;
+        stopBtn.style.opacity = "0.5";
+        stopBtn.style.cursor = "not-allowed";
+    }
+}
+
+
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  fetch("/dropdown-data")
+    .then(res => {
+      if (!res.ok) throw new Error("Failed to load dropdown data");
+      return res.json();
+    })
+    .then(data => {
+      fillSelect("factory", data.factories);
+      fillSelect("line", data.lines);
+      fillSelect("style", data.styles);
+      fillSelect("order", data.orders);
+    })
+    .catch(err => {
+      console.error("Dropdown error:", err);
+    });
+});
+
+function fillSelect(id, items) {
+  const sel = document.getElementById(id);
+  sel.innerHTML = `<option value="">-- Select --</option>`;
+  items.forEach(v => {
+    sel.innerHTML += `<option value="${v}">${v}</option>`;
+  });
+}
+</script>
+
+<script>
+function clearErrors() {
+  document.querySelectorAll(".error").forEach(e => e.innerText = "");
+}
+
+function showError(id, msg) {
+  document.getElementById(id).innerText = msg;
+}
+
+</script>
+
+<script>
+let lastStatus = "";
+let frozenAlerted = false;
+
+function checkCameraStatus() {
+    fetch("/camera-status")
+      .then(res => res.json())
+      .then(data => {
+          console.log("Camera Status:", data);
+
+          if (data.status !== lastStatus) {
+
+              // ✅ DISCONNECTED ALERT
+              if (data.status === "disconnected") {
+                  alert("⚠ Camera Disconnected!\nReason: " + data.error);
+              }
+
+              // ✅ CONNECTED ALERT
+              if (data.status === "connected") {
+                  alert("✅ Camera Connected Successfully!");
+              }
+
+              lastStatus = data.status;
+          }
+
+          // frozen alert (only once)
+            if (data.frozen === true && frozenAlerted === false) {
+                alert("⚠ Camera Frozen! No frames received for 10 seconds!");
+                frozenAlerted = true;
+            }
+
+            // reset frozen alert if camera becomes normal
+            if (data.frozen === false) {
+                frozenAlerted = false;
+            }
+      
+      })
+      .catch(err => console.log("Camera status fetch error:", err));
+}
+
+// ✅ check every 3 seconds
+setInterval(checkCameraStatus, 3000);
+
 </script>
 
 </body>

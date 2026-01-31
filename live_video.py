@@ -7,7 +7,10 @@ import globals_control
 # ==========================
 # CONFIG
 # ==========================
-VIDEO_SOURCE = 1
+# VIDEO_SOURCE = 0
+# VIDEO_SOURCE = "http://192.168.1.15:8080/video" # for mobile camera
+# VIDEO_SOURCE = "rtsp://admin:admin123@192.168.0.50:554/Streaming/Channels/101"  # for lan cable
+# VIDEO_SOURCE = "rtsp://username:password@192.168.1.108:554/stream1" # for camera ip
 SAVE_DIR = "videos"
 CLIP_DURATION = 60  # seconds
 FPS = 25
@@ -18,6 +21,7 @@ def start_recording():
     # ==========================
     # OPEN CAMERA
     # ==========================
+    VIDEO_SOURCE = globals_control.CAMERA_SOURCE
     cap = cv2.VideoCapture(VIDEO_SOURCE)
 
     # ✅ SET RESOLUTION (ADD THIS)
@@ -36,7 +40,8 @@ def start_recording():
 
     if not cap.isOpened():
         print("❌ Camera not opened")
-        exit()
+        # exit()
+        return
 
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
@@ -62,7 +67,6 @@ def start_recording():
             print("❌ VideoWriter failed to open")
             break
 
-
         print(f"▶ Attempt recording: {filename}")
 
         while time.time() - start_time < CLIP_DURATION:
@@ -79,7 +83,7 @@ def start_recording():
 
             out.write(resized)
             frame_count += 1
-            cv2.imshow("Live Feed", resized)
+            # cv2.imshow("Live Feed", resized)
 
             # frame_count += 1
 
@@ -111,6 +115,5 @@ def start_recording():
 
     # Cleanup
     cap.release()
-    cv2.destroyAllWindows()
-
+    # cv2.destroyAllWindows()
 
